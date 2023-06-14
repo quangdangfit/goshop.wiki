@@ -1,0 +1,2778 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>api: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">goshop/app/api/api.go (100.0%)</option>
+				
+				<option value="file1">goshop/app/api/order.go (100.0%)</option>
+				
+				<option value="file2">goshop/app/api/product.go (100.0%)</option>
+				
+				<option value="file3">goshop/app/api/user.go (100.0%)</option>
+				
+				<option value="file4">goshop/app/dbs/dbs.go (87.5%)</option>
+				
+				<option value="file5">goshop/app/middleware/auth.go (100.0%)</option>
+				
+				<option value="file6">goshop/app/models/order.go (100.0%)</option>
+				
+				<option value="file7">goshop/app/models/orderLine.go (100.0%)</option>
+				
+				<option value="file8">goshop/app/models/product.go (100.0%)</option>
+				
+				<option value="file9">goshop/app/models/user.go (100.0%)</option>
+				
+				<option value="file10">goshop/app/repositories/order.go (85.5%)</option>
+				
+				<option value="file11">goshop/app/repositories/product.go (91.9%)</option>
+				
+				<option value="file12">goshop/app/repositories/user.go (95.7%)</option>
+				
+				<option value="file13">goshop/app/services/order.go (100.0%)</option>
+				
+				<option value="file14">goshop/app/services/product.go (100.0%)</option>
+				
+				<option value="file15">goshop/app/services/user.go (100.0%)</option>
+				
+				<option value="file16">goshop/config/config.go (75.0%)</option>
+				
+				<option value="file17">goshop/docs/docs.go (100.0%)</option>
+				
+				<option value="file18">goshop/mocks/IOrderRepository.go (100.0%)</option>
+				
+				<option value="file19">goshop/mocks/IProductRepository.go (100.0%)</option>
+				
+				<option value="file20">goshop/mocks/IUserRepository.go (100.0%)</option>
+				
+				<option value="file21">goshop/pkg/jtoken/jwt.go (80.0%)</option>
+				
+				<option value="file22">goshop/pkg/paging/paging.go (100.0%)</option>
+				
+				<option value="file23">goshop/pkg/response/error.go (100.0%)</option>
+				
+				<option value="file24">goshop/pkg/response/response.go (100.0%)</option>
+				
+				<option value="file25">goshop/pkg/utils/copy.go (100.0%)</option>
+				
+				<option value="file26">goshop/pkg/utils/generator.go (85.0%)</option>
+				
+				<option value="file27">goshop/pkg/utils/password.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package api
+
+import (
+        "github.com/gin-gonic/gin"
+        swaggerFiles "github.com/swaggo/files"
+        ginSwagger "github.com/swaggo/gin-swagger"
+
+        "goshop/app/middleware"
+
+        _ "goshop/docs"
+)
+
+//        @title                        Blueprint Swagger API
+//        @version                1.0
+//        @description        Swagger API for Golang Project Blueprint.
+//        @termsOfService        http://swagger.io/terms/
+
+//        @contact.name        API Support
+//        @contact.email        quangdangfit@gmail.com
+
+//        @license.name        MIT
+//        @license.url        https://github.com/MartinHeinz/go-project-blueprint/blob/master/LICENSE
+
+//        @securityDefinitions.apikey        ApiKeyAuth
+//        @in                                                        header
+//        @name                                                Authorization
+
+//        @BasePath        /api/v1
+
+func RegisterAPI(r *gin.Engine, userAPI *UserAPI, productAPI *ProductAPI, orderAPI *OrderAPI) <span class="cov8" title="1">{
+        r.GET("swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+        authMiddleware := middleware.JWTAuth()
+        refreshAuthMiddleware := middleware.JWTRefresh()
+        authRoute := r.Group("/auth")
+        </span><span class="cov8" title="1">{
+                authRoute.POST("/register", userAPI.Register)
+                authRoute.POST("/login", userAPI.Login)
+                authRoute.POST("/refresh", refreshAuthMiddleware, userAPI.RefreshToken)
+                authRoute.GET("/me", authMiddleware, userAPI.GetMe)
+                authRoute.PUT("/change-password", authMiddleware, userAPI.ChangePassword)
+        }</span>
+
+        //--------------------------------API-----------------------------------
+        <span class="cov8" title="1">api1 := r.Group("/api/v1")
+
+        // Products
+        productRoute := api1.Group("/products")
+        </span><span class="cov8" title="1">{
+                productRoute.GET("", productAPI.ListProducts)
+                productRoute.POST("", authMiddleware, productAPI.CreateProduct)
+                productRoute.PUT("/:id", authMiddleware, productAPI.UpdateProduct)
+                productRoute.GET("/:id", productAPI.GetProductByID)
+        }</span>
+
+        // Orders
+        <span class="cov8" title="1">orderRoute := api1.Group("/orders", authMiddleware)
+        </span><span class="cov8" title="1">{
+                orderRoute.POST("", orderAPI.PlaceOrder)
+                orderRoute.GET("/:id", orderAPI.GetOrderByID)
+                orderRoute.GET("", orderAPI.GetOrders)
+                orderRoute.PUT("/:id/cancel", orderAPI.CancelOrder)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package api
+
+import (
+        "net/http"
+
+        "github.com/gin-gonic/gin"
+        "github.com/quangdangfit/gocommon/logger"
+        "github.com/quangdangfit/gocommon/validation"
+
+        "goshop/app/serializers"
+        "goshop/app/services"
+        "goshop/pkg/response"
+        "goshop/pkg/utils"
+)
+
+type OrderAPI struct {
+        validator validation.Validation
+        service   services.IOrderService
+}
+
+func NewOrderAPI(validator validation.Validation, service services.IOrderService) *OrderAPI <span class="cov8" title="1">{
+        return &amp;OrderAPI{
+                validator: validator,
+                service:   service,
+        }
+}</span>
+
+// PlaceOrder godoc
+//
+//        @Summary        place order
+//        @Tags                orders
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                _        body                serializers.PlaceOrderReq        true        "Body"
+//        @Success        200        {object}        serializers.Order
+//        @Router                /api/v1/orders [post]
+func (a *OrderAPI) PlaceOrder(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.PlaceOrderReq
+        if err := c.ShouldBindJSON(&amp;req); err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">req.UserID = c.GetString("userId")
+        if err := a.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">order, err := a.service.PlaceOrder(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to create OrderAPI: ", err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.Order
+        utils.Copy(&amp;res, &amp;order)
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// GetOrders godoc
+//
+//        @Summary        get my orders
+//        @Tags                orders
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                _        query                serializers.ListOrderReq        true        "Query"
+//        @Success        200        {object}        serializers.ListOrderRes
+//        @Router                /api/v1/orders [get]
+func (a *OrderAPI) GetOrders(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.ListOrderReq
+        if err := c.ShouldBindQuery(&amp;req); err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to parse request req: ", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">req.UserID = c.GetString("userId")
+        orders, pagination, err := a.service.GetMyOrders(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get orders: ", err)
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.ListOrderRes
+        res.Pagination = pagination
+        utils.Copy(&amp;res.Orders, &amp;orders)
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// GetOrderByID godoc
+//
+//        @Summary        get order details
+//        @Tags                orders
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                id        path                string        true        "Order ID"
+//        @Success        200        {object}        serializers.Order
+//        @Router                /api/v1/orders/{id} [get]
+func (a *OrderAPI) GetOrderByID(c *gin.Context) <span class="cov8" title="1">{
+        orderId := c.Param("id")
+        order, err := a.service.GetOrderByID(c, orderId)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Failed to get order, id: %s, error: %s ", orderId, err)
+                response.Error(c, http.StatusNotFound, err, "Not found")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.Order
+        utils.Copy(&amp;res, &amp;order)
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// CancelOrder godoc
+//
+//        @Summary        cancel order
+//        @Tags                orders
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                id        path        string        true        "Order ID"
+//        @Router                /api/v1/orders/{id}/cancel [put]
+func (a *OrderAPI) CancelOrder(c *gin.Context) <span class="cov8" title="1">{
+        orderID := c.Param("id")
+        userID := c.GetString("userId")
+        order, err := a.service.CancelOrder(c, orderID, userID)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Failed to cancel order, id: %s, error: %s", orderID, err)
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.Order
+        utils.Copy(&amp;res, &amp;order)
+        response.JSON(c, http.StatusOK, nil)</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package api
+
+import (
+        "net/http"
+
+        "github.com/gin-gonic/gin"
+        "github.com/quangdangfit/gocommon/logger"
+        "github.com/quangdangfit/gocommon/redis"
+        "github.com/quangdangfit/gocommon/validation"
+
+        "goshop/app/serializers"
+        "goshop/app/services"
+        "goshop/config"
+        "goshop/pkg/response"
+        "goshop/pkg/utils"
+)
+
+type ProductAPI struct {
+        validator validation.Validation
+        cache     redis.IRedis
+        service   services.IProductService
+}
+
+func NewProductAPI(
+        validator validation.Validation,
+        cache redis.IRedis,
+        service services.IProductService,
+) *ProductAPI <span class="cov8" title="1">{
+        return &amp;ProductAPI{
+                validator: validator,
+                cache:     cache,
+                service:   service,
+        }
+}</span>
+
+// GetProductByID godoc
+//
+//        @Summary        Get product by id
+//        @Tags                products
+//        @Produce        json
+//        @Param                id        path                string        true        "Product ID"
+//        @Success        200        {object}        serializers.Product
+//        @Router                /api/v1/products/{id} [get]
+func (p *ProductAPI) GetProductByID(c *gin.Context) <span class="cov8" title="1">{
+        var res serializers.Product
+        err := p.cache.Get(c.Request.URL.Path, &amp;res)
+        if err == nil </span><span class="cov8" title="1">{
+                response.JSON(c, http.StatusOK, res)
+                return
+        }</span>
+
+        <span class="cov8" title="1">productId := c.Param("id")
+        product, err := p.service.GetProductByID(c, productId)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get product detail: ", err)
+                response.Error(c, http.StatusNotFound, err, "Not found")
+                return
+        }</span>
+
+        <span class="cov8" title="1">utils.Copy(&amp;res, &amp;product)
+        response.JSON(c, http.StatusOK, res)
+        _ = p.cache.SetWithExpiration(c.Request.URL.Path, res, config.ProductCachingTime)</span>
+}
+
+// ListProducts godoc
+//
+//        @Summary        Get list products
+//        @Tags                products
+//        @Produce        json
+//        @Success        200        {object}        serializers.ListProductRes
+//        @Router                /api/v1/products [get]
+func (p *ProductAPI) ListProducts(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.ListProductReq
+        if err := c.ShouldBindQuery(&amp;req); err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to parse request query: ", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.ListProductRes
+        err := p.cache.Get(c.Request.URL.Path, &amp;res)
+        if err == nil </span><span class="cov8" title="1">{
+                response.JSON(c, http.StatusOK, res)
+                return
+        }</span>
+
+        <span class="cov8" title="1">products, pagination, err := p.service.ListProducts(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get list products: ", err)
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">utils.Copy(&amp;res.Products, &amp;products)
+        res.Pagination = pagination
+        response.JSON(c, http.StatusOK, res)
+        _ = p.cache.SetWithExpiration(c.Request.URL.Path, res, config.ProductCachingTime)</span>
+}
+
+// CreateProduct godoc
+//
+//        @Summary        create product
+//        @Tags                products
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                _        body                serializers.CreateProductReq        true        "Body"
+//        @Success        200        {object}        serializers.Product
+//        @Router                /api/v1/products [post]
+func (p *ProductAPI) CreateProduct(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.CreateProductReq
+        if err := c.ShouldBindJSON(&amp;req); c.Request.Body == nil || err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">if err := p.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">product, err := p.service.Create(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to create product", err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.Product
+        utils.Copy(&amp;res, &amp;product)
+        response.JSON(c, http.StatusOK, res)
+        _ = p.cache.RemovePattern("*product*")</span>
+}
+
+// UpdateProduct godoc
+//
+//        @Summary        update product
+//        @Tags                products
+//        @Produce        json
+//        @Security        ApiKeyAuth
+//        @Param                id        path                string                                                        true        "Product ID"
+//        @Param                _        body                serializers.UpdateProductReq        true        "Body"
+//        @Success        200        {object}        serializers.Product
+//        @Router                /api/v1/products/{id} [put]
+func (p *ProductAPI) UpdateProduct(c *gin.Context) <span class="cov8" title="1">{
+        productId := c.Param("id")
+        var req serializers.UpdateProductReq
+        if err := c.ShouldBindJSON(&amp;req); c.Request.Body == nil || err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">if err := p.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">product, err := p.service.Update(c, productId, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to update product", err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.Product
+        utils.Copy(&amp;res, &amp;product)
+        response.JSON(c, http.StatusOK, res)
+        _ = p.cache.RemovePattern("*product*")</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package api
+
+import (
+        "net/http"
+
+        "github.com/gin-gonic/gin"
+        "github.com/quangdangfit/gocommon/logger"
+        "github.com/quangdangfit/gocommon/validation"
+
+        "goshop/app/serializers"
+        "goshop/app/services"
+        "goshop/pkg/response"
+        "goshop/pkg/utils"
+)
+
+type UserAPI struct {
+        validator validation.Validation
+        service   services.IUserService
+}
+
+func NewUserAPI(validator validation.Validation, service services.IUserService) *UserAPI <span class="cov8" title="1">{
+        return &amp;UserAPI{
+                validator: validator,
+                service:   service,
+        }
+}</span>
+
+// Login godoc
+//
+//        @Summary        Login
+//        @Tags                users
+//        @Produce        json
+//        @Param                _        body                serializers.LoginReq        true        "Body"
+//        @Success        200        {object}        serializers.LoginRes
+//        @Router                /auth/login [post]
+func (u *UserAPI) Login(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.LoginReq
+        if err := c.ShouldBindJSON(&amp;req); c.Request.Body == nil || err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">if err := u.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">user, accessToken, refreshToken, err := u.service.Login(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.LoginRes
+        utils.Copy(&amp;res.User, &amp;user)
+        res.AccessToken = accessToken
+        res.RefreshToken = refreshToken
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// Register godoc
+//
+//        @Summary        Register new user
+//        @Tags                users
+//        @Produce        json
+//        @Param                _        body                serializers.RegisterReq        true        "Body"
+//        @Success        200        {object}        serializers.RegisterRes
+//        @Router                /auth/register [post]
+func (u *UserAPI) Register(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.RegisterReq
+        if err := c.ShouldBindJSON(&amp;req); c.Request.Body == nil || err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">if err := u.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">user, err := u.service.Register(c, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error(err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.RegisterRes
+        utils.Copy(&amp;res.User, &amp;user)
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// GetMe godoc
+//
+//        @Summary        get my profile
+//        @Tags                users
+//        @Security        ApiKeyAuth
+//        @Produce        json
+//        @Success        200        {object}        serializers.User
+//        @Router                /auth/me [get]
+func (u *UserAPI) GetMe(c *gin.Context) <span class="cov8" title="1">{
+        userID := c.GetString("userId")
+        user, err := u.service.GetUserByID(c, userID)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error(err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var res serializers.User
+        utils.Copy(&amp;res, &amp;user)
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+func (u *UserAPI) RefreshToken(c *gin.Context) <span class="cov8" title="1">{
+        userID := c.GetString("userId")
+        accessToken, err := u.service.RefreshToken(c, userID)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to refresh token", err)
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+
+        <span class="cov8" title="1">res := serializers.RefreshTokenRes{
+                AccessToken: accessToken,
+        }
+        response.JSON(c, http.StatusOK, res)</span>
+}
+
+// ChangePassword godoc
+//
+//        @Summary        changes the password
+//        @Tags                users
+//        @Security        ApiKeyAuth
+//        @Produce        json
+//        @Param                _        body        serializers.ChangePasswordReq        true        "Body"
+//        @Router                /auth/change-password [put]
+func (u *UserAPI) ChangePassword(c *gin.Context) <span class="cov8" title="1">{
+        var req serializers.ChangePasswordReq
+        if err := c.ShouldBindJSON(&amp;req); c.Request.Body == nil || err != nil </span><span class="cov8" title="1">{
+                logger.Error("Failed to get body", err)
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">if err := u.validator.ValidateStruct(req); err != nil </span><span class="cov8" title="1">{
+                response.Error(c, http.StatusBadRequest, err, "Invalid parameters")
+                return
+        }</span>
+
+        <span class="cov8" title="1">userID := c.GetString("userId")
+        err := u.service.ChangePassword(c, userID, &amp;req)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Error(err.Error())
+                response.Error(c, http.StatusInternalServerError, err, "Something went wrong")
+                return
+        }</span>
+        <span class="cov8" title="1">response.JSON(c, http.StatusOK, nil)</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package dbs
+
+import (
+        "github.com/quangdangfit/gocommon/logger"
+        "gorm.io/driver/postgres"
+        "gorm.io/gorm"
+        gormLogger "gorm.io/gorm/logger"
+
+        "goshop/app/models"
+        "goshop/config"
+)
+
+var Database *gorm.DB
+
+func Init() <span class="cov8" title="1">{
+        cfg := config.GetConfig()
+        database, err := gorm.Open(postgres.Open(cfg.DatabaseURI), &amp;gorm.Config{
+                Logger: gormLogger.Default.LogMode(gormLogger.Warn),
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Fatal("Cannot connect to database", err)
+        }</span>
+
+        // Set up connection pool
+        <span class="cov8" title="1">sqlDB, err := database.DB()
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Fatal("Cannot connect to database", err)
+        }</span>
+        <span class="cov8" title="1">sqlDB.SetMaxIdleConns(20)
+        sqlDB.SetMaxOpenConns(200)
+        Database = database
+
+        Migrate()</span>
+}
+
+func Migrate() <span class="cov8" title="1">{
+        User := models.User{}
+        Product := models.Product{}
+        Order := models.Order{}
+        OrderLine := models.OrderLine{}
+
+        Database.AutoMigrate(&amp;Product, &amp;User, Order, OrderLine)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package middleware
+
+import (
+        "net/http"
+
+        "github.com/gin-gonic/gin"
+
+        "goshop/pkg/jtoken"
+)
+
+func JWTAuth() gin.HandlerFunc <span class="cov8" title="1">{
+        return JWT(jtoken.AccessTokenType)
+}</span>
+
+func JWTRefresh() gin.HandlerFunc <span class="cov8" title="1">{
+        return JWT(jtoken.RefreshTokenType)
+}</span>
+
+func JWT(tokenType string) gin.HandlerFunc <span class="cov8" title="1">{
+        return func(c *gin.Context) </span><span class="cov8" title="1">{
+                token := c.GetHeader("Authorization")
+                if token == "" </span><span class="cov8" title="1">{
+                        c.JSON(http.StatusUnauthorized, nil)
+                        c.Abort()
+                        return
+                }</span>
+
+                <span class="cov8" title="1">payload, err := jtoken.ValidateToken(token)
+                if err != nil || payload == nil || payload["type"] != tokenType </span><span class="cov8" title="1">{
+                        c.JSON(http.StatusUnauthorized, nil)
+                        c.Abort()
+                        return
+                }</span>
+                <span class="cov8" title="1">c.Set("userId", payload["id"])
+                c.Set("role", payload["role"])
+                c.Next()</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package models
+
+import (
+        "github.com/google/uuid"
+        "gorm.io/gorm"
+
+        "goshop/pkg/utils"
+)
+
+type OrderStatus string
+
+const (
+        OrderStatusInProgress OrderStatus = "in-progress"
+        OrderStatusDone       OrderStatus = "done"
+        OrderStatusCancelled  OrderStatus = "cancelled"
+)
+
+type Order struct {
+        Base
+        Code       string `json:"code"`
+        UserID     string `json:"user_id"`
+        User       *User
+        Lines      []*OrderLine `json:"lines"`
+        TotalPrice float64      `json:"total_price"`
+        Status     OrderStatus  `json:"status"`
+}
+
+func (order *Order) BeforeCreate(tx *gorm.DB) error <span class="cov8" title="1">{
+        order.ID = uuid.New().String()
+        order.Code = utils.GenerateCode("SO")
+
+        if order.Status == "" </span><span class="cov8" title="1">{
+                order.Status = OrderStatusInProgress
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package models
+
+import (
+        "github.com/google/uuid"
+        "gorm.io/gorm"
+)
+
+type OrderLine struct {
+        Base
+        OrderID   string `json:"order_id"`
+        ProductID string `json:"product_id"`
+        Product   *Product
+        Quantity  uint    `json:"quantity"`
+        Price     float64 `json:"price"`
+}
+
+func (line *OrderLine) BeforeCreate(tx *gorm.DB) error <span class="cov8" title="1">{
+        line.ID = uuid.New().String()
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package models
+
+import (
+        "github.com/google/uuid"
+        "gorm.io/gorm"
+
+        "goshop/pkg/utils"
+)
+
+type Product struct {
+        Base
+        Code        string  `json:"code" gorm:"uniqueIndex:idx_product_code,not null"`
+        Name        string  `json:"name" gorm:"uniqueIndex:idx_product_name,not null"`
+        Description string  `json:"description"`
+        Price       float64 `json:"price"`
+        Active      bool    `json:"active" gorm:"default:true"`
+}
+
+func (m *Product) BeforeCreate(tx *gorm.DB) error <span class="cov8" title="1">{
+        m.ID = uuid.New().String()
+        m.Code = utils.GenerateCode("P")
+        m.Active = true
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package models
+
+import (
+        "github.com/google/uuid"
+        "gorm.io/gorm"
+
+        "goshop/pkg/utils"
+)
+
+type UserRole string
+
+const (
+        UserRoleAdmin    UserRole = "admin"
+        UserRoleCustomer UserRole = "customer"
+)
+
+type User struct {
+        Base
+        Email    string   `json:"email" gorm:"unique;not null;index:idx_user_email"`
+        Password string   `json:"password"`
+        Role     UserRole `json:"role"`
+}
+
+func (user *User) BeforeCreate(tx *gorm.DB) error <span class="cov8" title="1">{
+        user.ID = uuid.New().String()
+        user.Password = utils.HashAndSalt([]byte(user.Password))
+        if user.Role == "" </span><span class="cov8" title="1">{
+                user.Role = UserRoleCustomer
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package repositories
+
+import (
+        "context"
+
+        "gorm.io/gorm"
+
+        "goshop/app/dbs"
+        "goshop/app/models"
+        "goshop/app/serializers"
+        "goshop/config"
+        "goshop/pkg/paging"
+        "goshop/pkg/utils"
+)
+
+type IOrderRepository interface {
+        CreateOrder(ctx context.Context, userID string, lines []*models.OrderLine) (*models.Order, error)
+        GetOrderByID(ctx context.Context, id string, preload bool) (*models.Order, error)
+        GetMyOrders(ctx context.Context, req *serializers.ListOrderReq) ([]*models.Order, *paging.Pagination, error)
+        UpdateOrder(ctx context.Context, order *models.Order) error
+}
+
+type OrderRepo struct {
+        db *gorm.DB
+}
+
+func NewOrderRepository() *OrderRepo <span class="cov8" title="1">{
+        return &amp;OrderRepo{db: dbs.Database}
+}</span>
+
+func (r *OrderRepo) CreateOrder(ctx context.Context, userID string, lines []*models.OrderLine) (*models.Order, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        order := new(models.Order)
+        err := r.WithTransaction(func(*gorm.DB) error </span><span class="cov8" title="1">{
+                // Create Order
+                var totalPrice float64
+                for _, line := range lines </span><span class="cov8" title="1">{
+                        totalPrice += line.Price
+                }</span>
+                <span class="cov8" title="1">order.TotalPrice = totalPrice
+                order.UserID = userID
+
+                if err := r.db.Create(order).Error; err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                // Create order lines
+                <span class="cov8" title="1">for _, line := range lines </span><span class="cov8" title="1">{
+                        line.OrderID = order.ID
+                }</span>
+                <span class="cov8" title="1">if err := r.db.CreateInBatches(&amp;lines, len(lines)).Error; err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                <span class="cov8" title="1">utils.Copy(&amp;order.Lines, &amp;lines)
+                return nil</span>
+        })
+        <span class="cov8" title="1">if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return order, nil</span>
+}
+
+func (r *OrderRepo) GetOrderByID(ctx context.Context, id string, preload bool) (*models.Order, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        var order models.Order
+        query := r.db.Where("id = ?", id)
+        if preload </span><span class="cov8" title="1">{
+                query = query.Preload("Lines").Preload("Lines.Product")
+        }</span>
+        <span class="cov8" title="1">if err := query.First(&amp;order).Error; err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return &amp;order, nil</span>
+}
+
+func (r *OrderRepo) GetMyOrders(ctx context.Context, req *serializers.ListOrderReq) ([]*models.Order, *paging.Pagination, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        query := r.db.Where("user_id = ?", req.UserID)
+        order := "created_at"
+        if req.Code != "" </span><span class="cov8" title="1">{
+                query = query.Where("code = ?", req.Code)
+        }</span>
+        <span class="cov8" title="1">if req.Status != "" </span><span class="cov8" title="1">{
+                query = query.Where("status = ?", req.Status)
+        }</span>
+        <span class="cov8" title="1">if req.OrderBy != "" </span><span class="cov8" title="1">{
+                order = req.OrderBy
+                if req.OrderDesc </span><span class="cov8" title="1">{
+                        order += " DESC"
+                }</span>
+        }
+
+        <span class="cov8" title="1">var total int64
+        if err := query.Model(&amp;models.Order{}).Count(&amp;total).Error; err != nil </span><span class="cov0" title="0">{
+                return nil, nil, err
+        }</span>
+
+        <span class="cov8" title="1">pagination := paging.New(req.Page, req.Limit, total)
+
+        var orders []*models.Order
+        if err := query.Preload("Lines").
+                Preload("Lines.Product").
+                Limit(int(pagination.Limit)).
+                Offset(int(pagination.Skip)).
+                Order(order).
+                Find(&amp;orders).Error; err != nil </span><span class="cov0" title="0">{
+                return nil, nil, err
+        }</span>
+
+        <span class="cov8" title="1">return orders, pagination, nil</span>
+}
+
+func (r *OrderRepo) UpdateOrder(ctx context.Context, order *models.Order) error <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        if err := r.db.Save(&amp;order).Error; err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *OrderRepo) WithTransaction(callback func(*gorm.DB) error) error <span class="cov8" title="1">{
+        tx := r.db.Begin()
+
+        if err := callback(tx); err != nil </span><span class="cov0" title="0">{
+                tx.Rollback()
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err := tx.Commit().Error; err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package repositories
+
+import (
+        "context"
+
+        "gorm.io/gorm"
+
+        "goshop/app/dbs"
+        "goshop/app/models"
+        "goshop/app/serializers"
+        "goshop/config"
+        "goshop/pkg/paging"
+)
+
+type IProductRepository interface {
+        Create(ctx context.Context, product *models.Product) error
+        Update(ctx context.Context, product *models.Product) error
+        ListProducts(ctx context.Context, req *serializers.ListProductReq) ([]*models.Product, *paging.Pagination, error)
+        GetProductByID(ctx context.Context, id string) (*models.Product, error)
+}
+
+type ProductRepo struct {
+        db *gorm.DB
+}
+
+func NewProductRepository() *ProductRepo <span class="cov8" title="1">{
+        return &amp;ProductRepo{db: dbs.Database}
+}</span>
+
+func (r *ProductRepo) ListProducts(ctx context.Context, req *serializers.ListProductReq) ([]*models.Product, *paging.Pagination, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        query := r.db
+        order := "created_at"
+        if req.Name != "" </span><span class="cov8" title="1">{
+                query = query.Where("name LIKE ?", "%"+req.Name+"%")
+        }</span>
+        <span class="cov8" title="1">if req.Code != "" </span><span class="cov8" title="1">{
+                query = query.Where("code = ?", req.Code)
+        }</span>
+        <span class="cov8" title="1">if req.OrderBy != "" </span><span class="cov8" title="1">{
+                order = req.OrderBy
+                if req.OrderDesc </span><span class="cov8" title="1">{
+                        order += " DESC"
+                }</span>
+        }
+        <span class="cov8" title="1">var total int64
+        if err := query.Model(&amp;models.Product{}).Count(&amp;total).Error; err != nil </span><span class="cov0" title="0">{
+                return nil, nil, err
+        }</span>
+
+        <span class="cov8" title="1">pagination := paging.New(req.Page, req.Limit, total)
+
+        var products []*models.Product
+        if err := query.
+                Limit(int(pagination.Limit)).
+                Offset(int(pagination.Skip)).
+                Order(order).
+                Find(&amp;products).Error; err != nil </span><span class="cov0" title="0">{
+                return nil, nil, nil
+        }</span>
+
+        <span class="cov8" title="1">return products, pagination, nil</span>
+}
+
+func (r *ProductRepo) GetProductByID(ctx context.Context, id string) (*models.Product, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        var product models.Product
+        if err := r.db.Where("id = ?", id).First(&amp;product).Error; err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return &amp;product, nil</span>
+}
+
+func (r *ProductRepo) Create(ctx context.Context, product *models.Product) error <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        if err := r.db.Create(&amp;product).Error; err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *ProductRepo) Update(ctx context.Context, product *models.Product) error <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        if err := r.db.Save(&amp;product).Error; err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package repositories
+
+import (
+        "context"
+        "errors"
+
+        "gorm.io/gorm"
+
+        "goshop/app/dbs"
+        "goshop/app/models"
+        "goshop/config"
+)
+
+type IUserRepository interface {
+        Create(ctx context.Context, user *models.User) error
+        Update(ctx context.Context, user *models.User) error
+        GetUserByID(ctx context.Context, id string) (*models.User, error)
+        GetUserByEmail(ctx context.Context, email string) (*models.User, error)
+}
+
+type UserRepo struct {
+        db *gorm.DB
+}
+
+func NewUserRepository() *UserRepo <span class="cov8" title="1">{
+        return &amp;UserRepo{db: dbs.Database}
+}</span>
+
+func (u *UserRepo) Create(ctx context.Context, user *models.User) error <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        if err := u.db.Create(&amp;user).Error; err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (u *UserRepo) Update(ctx context.Context, user *models.User) error <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        if err := u.db.Save(&amp;user).Error; err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (u *UserRepo) GetUserByID(ctx context.Context, id string) (*models.User, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        var user models.User
+        if err := dbs.Database.Where("id = ? ", id).First(&amp;user).Error; err != nil </span><span class="cov8" title="1">{
+                return nil, errors.New("user not found")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;user, nil</span>
+}
+
+func (u *UserRepo) GetUserByEmail(ctx context.Context, email string) (*models.User, error) <span class="cov8" title="1">{
+        ctx, cancel := context.WithTimeout(ctx, config.DatabaseTimeout)
+        defer cancel()
+
+        var user models.User
+        if err := dbs.Database.Where("email = ? ", email).First(&amp;user).Error; err != nil </span><span class="cov8" title="1">{
+                return nil, errors.New("user not found")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;user, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package services
+
+import (
+        "context"
+        "errors"
+
+        "goshop/app/models"
+        "goshop/app/repositories"
+        "goshop/app/serializers"
+        "goshop/pkg/paging"
+        "goshop/pkg/utils"
+)
+
+type IOrderService interface {
+        PlaceOrder(ctx context.Context, req *serializers.PlaceOrderReq) (*models.Order, error)
+        GetOrderByID(ctx context.Context, id string) (*models.Order, error)
+        GetMyOrders(ctx context.Context, req *serializers.ListOrderReq) ([]*models.Order, *paging.Pagination, error)
+        CancelOrder(ctx context.Context, orderID, userID string) (*models.Order, error)
+}
+
+type OrderService struct {
+        repo        repositories.IOrderRepository
+        productRepo repositories.IProductRepository
+}
+
+func NewOrderService(
+        repo repositories.IOrderRepository,
+        productRepo repositories.IProductRepository,
+) *OrderService <span class="cov8" title="1">{
+        return &amp;OrderService{
+                repo:        repo,
+                productRepo: productRepo,
+        }
+}</span>
+
+func (s *OrderService) PlaceOrder(ctx context.Context, req *serializers.PlaceOrderReq) (*models.Order, error) <span class="cov8" title="1">{
+        var lines []*models.OrderLine
+        utils.Copy(&amp;lines, &amp;req.Lines)
+
+        productMap := make(map[string]*models.Product)
+        for _, line := range lines </span><span class="cov8" title="1">{
+                product, err := s.productRepo.GetProductByID(ctx, line.ProductID)
+                if err != nil </span><span class="cov8" title="1">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">line.Price = product.Price * float64(line.Quantity)
+                productMap[line.ProductID] = product</span>
+        }
+
+        <span class="cov8" title="1">order, err := s.repo.CreateOrder(ctx, req.UserID, lines)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">for _, line := range order.Lines </span><span class="cov8" title="1">{
+                line.Product = productMap[line.ProductID]
+        }</span>
+
+        <span class="cov8" title="1">return order, nil</span>
+}
+
+func (s *OrderService) GetOrderByID(ctx context.Context, id string) (*models.Order, error) <span class="cov8" title="1">{
+        order, err := s.repo.GetOrderByID(ctx, id, true)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return order, nil</span>
+}
+
+func (s *OrderService) GetMyOrders(ctx context.Context, req *serializers.ListOrderReq) ([]*models.Order, *paging.Pagination, error) <span class="cov8" title="1">{
+        orders, pagination, err := s.repo.GetMyOrders(ctx, req)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, nil, err
+        }</span>
+
+        <span class="cov8" title="1">return orders, pagination, err</span>
+}
+
+func (s *OrderService) CancelOrder(ctx context.Context, orderID, userID string) (*models.Order, error) <span class="cov8" title="1">{
+        order, err := s.repo.GetOrderByID(ctx, orderID, false)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">if userID != order.UserID </span><span class="cov8" title="1">{
+                return nil, errors.New("permission denied")
+        }</span>
+
+        <span class="cov8" title="1">if order.Status == models.OrderStatusDone || order.Status == models.OrderStatusCancelled </span><span class="cov8" title="1">{
+                return nil, errors.New("invalid order status")
+        }</span>
+
+        <span class="cov8" title="1">order.Status = models.OrderStatusCancelled
+        err = s.repo.UpdateOrder(ctx, order)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return order, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package services
+
+import (
+        "context"
+
+        "github.com/quangdangfit/gocommon/logger"
+
+        "goshop/app/models"
+        "goshop/app/repositories"
+        "goshop/app/serializers"
+        "goshop/pkg/paging"
+        "goshop/pkg/utils"
+)
+
+type IProductService interface {
+        ListProducts(c context.Context, req *serializers.ListProductReq) ([]*models.Product, *paging.Pagination, error)
+        GetProductByID(ctx context.Context, id string) (*models.Product, error)
+        Create(ctx context.Context, req *serializers.CreateProductReq) (*models.Product, error)
+        Update(ctx context.Context, id string, req *serializers.UpdateProductReq) (*models.Product, error)
+}
+
+type ProductService struct {
+        repo repositories.IProductRepository
+}
+
+func NewProductService(repo repositories.IProductRepository) *ProductService <span class="cov8" title="1">{
+        return &amp;ProductService{repo: repo}
+}</span>
+
+func (p *ProductService) GetProductByID(ctx context.Context, id string) (*models.Product, error) <span class="cov8" title="1">{
+        product, err := p.repo.GetProductByID(ctx, id)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return product, nil</span>
+}
+
+func (p *ProductService) ListProducts(ctx context.Context, req *serializers.ListProductReq) ([]*models.Product, *paging.Pagination, error) <span class="cov8" title="1">{
+        products, pagination, err := p.repo.ListProducts(ctx, req)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, nil, err
+        }</span>
+
+        <span class="cov8" title="1">return products, pagination, nil</span>
+}
+
+func (p *ProductService) Create(ctx context.Context, req *serializers.CreateProductReq) (*models.Product, error) <span class="cov8" title="1">{
+        var product models.Product
+        utils.Copy(&amp;product, req)
+
+        err := p.repo.Create(ctx, &amp;product)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Create fail, error: %s", err)
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return &amp;product, nil</span>
+}
+
+func (p *ProductService) Update(ctx context.Context, id string, req *serializers.UpdateProductReq) (*models.Product, error) <span class="cov8" title="1">{
+        product, err := p.repo.GetProductByID(ctx, id)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Update.GetUserByID fail, id: %s, error: %s", id, err)
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">utils.Copy(product, req)
+        err = p.repo.Update(ctx, product)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Update fail, id: %s, error: %s", id, err)
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return product, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package services
+
+import (
+        "context"
+        "errors"
+
+        "github.com/quangdangfit/gocommon/logger"
+        "golang.org/x/crypto/bcrypt"
+
+        "goshop/app/models"
+        "goshop/app/repositories"
+        "goshop/app/serializers"
+        "goshop/pkg/jtoken"
+        "goshop/pkg/utils"
+)
+
+type IUserService interface {
+        Login(ctx context.Context, req *serializers.LoginReq) (*models.User, string, string, error)
+        Register(ctx context.Context, req *serializers.RegisterReq) (*models.User, error)
+        GetUserByID(ctx context.Context, id string) (*models.User, error)
+        RefreshToken(ctx context.Context, userID string) (string, error)
+        ChangePassword(ctx context.Context, id string, req *serializers.ChangePasswordReq) error
+}
+
+type UserService struct {
+        repo repositories.IUserRepository
+}
+
+func NewUserService(repo repositories.IUserRepository) *UserService <span class="cov8" title="1">{
+        return &amp;UserService{repo: repo}
+}</span>
+
+func (u *UserService) Login(ctx context.Context, req *serializers.LoginReq) (*models.User, string, string, error) <span class="cov8" title="1">{
+        user, err := u.repo.GetUserByEmail(ctx, req.Email)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Login.GetUserByEmail fail, email: %s, error: %s", req.Email, err)
+                return nil, "", "", err
+        }</span>
+
+        <span class="cov8" title="1">passErr := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password))
+        if passErr == bcrypt.ErrMismatchedHashAndPassword &amp;&amp; passErr != nil </span><span class="cov8" title="1">{
+                return nil, "", "", errors.New("wrong password")
+        }</span>
+
+        <span class="cov8" title="1">tokenData := map[string]interface{}{
+                "id":    user.ID,
+                "email": user.Email,
+                "role":  user.Role,
+        }
+        accessToken := jtoken.GenerateAccessToken(tokenData)
+        refreshToken := jtoken.GenerateRefreshToken(tokenData)
+        return user, accessToken, refreshToken, nil</span>
+}
+
+func (u *UserService) Register(ctx context.Context, req *serializers.RegisterReq) (*models.User, error) <span class="cov8" title="1">{
+        var user models.User
+        utils.Copy(&amp;user, &amp;req)
+        err := u.repo.Create(ctx, &amp;user)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("Register.Create fail, email: %s, error: %s", req.Email, err)
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">return &amp;user, nil</span>
+}
+
+func (u *UserService) GetUserByID(ctx context.Context, id string) (*models.User, error) <span class="cov8" title="1">{
+        user, err := u.repo.GetUserByID(ctx, id)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("GetUserByID fail, id: %s, error: %s", id, err)
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return user, nil</span>
+}
+
+func (u *UserService) RefreshToken(ctx context.Context, userID string) (string, error) <span class="cov8" title="1">{
+        user, err := u.repo.GetUserByID(ctx, userID)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("RefreshToken.GetUserByID fail, id: %s, error: %s", userID, err)
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">tokenData := map[string]interface{}{
+                "id":    user.ID,
+                "email": user.Email,
+                "role":  user.Role,
+        }
+        accessToken := jtoken.GenerateAccessToken(tokenData)
+        return accessToken, nil</span>
+}
+
+func (u *UserService) ChangePassword(ctx context.Context, id string, req *serializers.ChangePasswordReq) error <span class="cov8" title="1">{
+        user, err := u.repo.GetUserByID(ctx, id)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("ChangePassword.GetUserByID fail, id: %s, error: %s", id, err)
+                return err
+        }</span>
+
+        <span class="cov8" title="1">passErr := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password))
+        if passErr == bcrypt.ErrMismatchedHashAndPassword &amp;&amp; passErr != nil </span><span class="cov8" title="1">{
+                return errors.New("wrong password")
+        }</span>
+
+        <span class="cov8" title="1">user.Password = utils.HashAndSalt([]byte(req.NewPassword))
+        err = u.repo.Update(ctx, user)
+        if err != nil </span><span class="cov8" title="1">{
+                logger.Errorf("ChangePassword.Update fail, id: %s, error: %s", id, err)
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package config
+
+import (
+        "log"
+        "os"
+        "time"
+
+        "github.com/caarlos0/env"
+        "github.com/joho/godotenv"
+)
+
+const (
+        ProductionEnv = "production"
+        TestEnv       = "testing"
+
+        DatabaseTimeout    = 5 * time.Second
+        ProductCachingTime = 5 * time.Minute
+)
+
+type Schema struct {
+        Environment   string `env:"environment"`
+        Port          int    `env:"port"`
+        AuthSecret    string `env:"auth_secret"`
+        DatabaseURI   string `env:"database_uri"`
+        RedisURI      string `env:"redis_uri"`
+        RedisPassword string `env:"redis_password"`
+        RedisDB       int    `env:"redis_db"`
+}
+
+var (
+        cfg Schema
+)
+
+func LoadConfig() *Schema <span class="cov8" title="1">{
+        environment := os.Getenv("environment")
+        err := godotenv.Load("config/config.yaml")
+        if err != nil &amp;&amp; environment != TestEnv </span><span class="cov0" title="0">{
+                log.Fatalf("Error on load configuration file, error: %v", err)
+        }</span>
+
+        <span class="cov8" title="1">if err := env.Parse(&amp;cfg); err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error on parsing configuration file, error: %v", err)
+        }</span>
+        <span class="cov8" title="1">return &amp;cfg</span>
+}
+
+func GetConfig() *Schema <span class="cov8" title="1">{
+        return &amp;cfg
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">// Code generated by swaggo/swag. DO NOT EDIT.
+
+package docs
+
+import "github.com/swaggo/swag"
+
+const docTemplate = `{
+    "schemes": {{ marshal .Schemes }},
+    "swagger": "2.0",
+    "info": {
+        "description": "{{escape .Description}}",
+        "title": "{{.Title}}",
+        "contact": {},
+        "version": "{{.Version}}"
+    },
+    "host": "{{.Host}}",
+    "basePath": "{{.BasePath}}",
+    "paths": {
+        "/api/v1/orders": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "get my orders",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.ListOrderRes"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "place order",
+                "parameters": [
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.PlaceOrderReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.Order"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/orders/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "get order details",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Order ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.Order"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/orders/{id}/cancel": {
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "cancel order",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Order ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/api/v1/products": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "products"
+                ],
+                "summary": "Get list products",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.ListProductRes"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "products"
+                ],
+                "summary": "create product",
+                "parameters": [
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.CreateProductReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.Product"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/products/{id}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "products"
+                ],
+                "summary": "Get product by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Product ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.Product"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "products"
+                ],
+                "summary": "update product",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Product ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.UpdateProductReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.Product"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/change-password": {
+            "put": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "changes the password",
+                "parameters": [
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.ChangePasswordReq"
+                        }
+                    }
+                ],
+                "responses": {}
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "Login",
+                "parameters": [
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.LoginReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.LoginRes"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "get my profile",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.User"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "Register new user",
+                "parameters": [
+                    {
+                        "description": "Body",
+                        "name": "_",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/serializers.RegisterReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/serializers.RegisterRes"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "paging.Pagination": {
+            "type": "object",
+            "properties": {
+                "current_page": {
+                    "type": "integer"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "skip": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "total_page": {
+                    "type": "integer"
+                }
+            }
+        },
+        "serializers.ChangePasswordReq": {
+            "type": "object",
+            "required": [
+                "new_password",
+                "password"
+            ],
+            "properties": {
+                "new_password": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "serializers.CreateProductReq": {
+            "type": "object",
+            "required": [
+                "description",
+                "name"
+            ],
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "serializers.ListOrderRes": {
+            "type": "object",
+            "properties": {
+                "orders": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/serializers.Order"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/paging.Pagination"
+                }
+            }
+        },
+        "serializers.ListProductRes": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/paging.Pagination"
+                },
+                "products": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/serializers.Product"
+                    }
+                }
+            }
+        },
+        "serializers.LoginReq": {
+            "type": "object",
+            "required": [
+                "email",
+                "password"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "serializers.LoginRes": {
+            "type": "object",
+            "properties": {
+                "access_token": {
+                    "type": "string"
+                },
+                "refresh_token": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/serializers.User"
+                }
+            }
+        },
+        "serializers.Order": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "lines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/serializers.OrderLine"
+                    }
+                },
+                "status": {
+                    "type": "string"
+                },
+                "total_price": {
+                    "type": "number"
+                }
+            }
+        },
+        "serializers.OrderLine": {
+            "type": "object",
+            "properties": {
+                "price": {
+                    "type": "number"
+                },
+                "product": {
+                    "$ref": "#/definitions/serializers.Product"
+                },
+                "quantity": {
+                    "type": "integer"
+                }
+            }
+        },
+        "serializers.PlaceOrderLineReq": {
+            "type": "object",
+            "required": [
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "product_id": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "integer"
+                }
+            }
+        },
+        "serializers.PlaceOrderReq": {
+            "type": "object",
+            "required": [
+                "lines",
+                "user_id"
+            ],
+            "properties": {
+                "lines": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                        "$ref": "#/definitions/serializers.PlaceOrderLineReq"
+                    }
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "serializers.Product": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "serializers.RegisterReq": {
+            "type": "object",
+            "required": [
+                "email",
+                "password"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "serializers.RegisterRes": {
+            "type": "object",
+            "properties": {
+                "user": {
+                    "$ref": "#/definitions/serializers.User"
+                }
+            }
+        },
+        "serializers.UpdateProductReq": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+                    "minimum": 0
+                }
+            }
+        },
+        "serializers.User": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}`
+
+// SwaggerInfo holds exported Swagger Info so clients can modify it
+var SwaggerInfo = &amp;swag.Spec{
+        Version:          "",
+        Host:             "",
+        BasePath:         "",
+        Schemes:          []string{},
+        Title:            "",
+        Description:      "",
+        InfoInstanceName: "swagger",
+        SwaggerTemplate:  docTemplate,
+        LeftDelim:        "{{",
+        RightDelim:       "}}",
+}
+
+func init() <span class="cov8" title="1">{
+        swag.Register(SwaggerInfo.InstanceName(), SwaggerInfo)
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: ./app/repositories/order.go
+
+// Package mocks is a generated GoMock package.
+package mocks
+
+import (
+        context "context"
+        models "goshop/app/models"
+        serializers "goshop/app/serializers"
+        paging "goshop/pkg/paging"
+        reflect "reflect"
+
+        gomock "github.com/golang/mock/gomock"
+)
+
+// MockIOrderRepository is a mock of IOrderRepository interface.
+type MockIOrderRepository struct {
+        ctrl     *gomock.Controller
+        recorder *MockIOrderRepositoryMockRecorder
+}
+
+// MockIOrderRepositoryMockRecorder is the mock recorder for MockIOrderRepository.
+type MockIOrderRepositoryMockRecorder struct {
+        mock *MockIOrderRepository
+}
+
+// NewMockIOrderRepository creates a new mock instance.
+func NewMockIOrderRepository(ctrl *gomock.Controller) *MockIOrderRepository <span class="cov8" title="1">{
+        mock := &amp;MockIOrderRepository{ctrl: ctrl}
+        mock.recorder = &amp;MockIOrderRepositoryMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockIOrderRepository) EXPECT() *MockIOrderRepositoryMockRecorder <span class="cov8" title="1">{
+        return m.recorder
+}</span>
+
+// CreateOrder mocks base method.
+func (m *MockIOrderRepository) CreateOrder(ctx context.Context, userID string, lines []*models.OrderLine) (*models.Order, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "CreateOrder", ctx, userID, lines)
+        ret0, _ := ret[0].(*models.Order)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// CreateOrder indicates an expected call of CreateOrder.
+func (mr *MockIOrderRepositoryMockRecorder) CreateOrder(ctx, userID, lines interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateOrder", reflect.TypeOf((*MockIOrderRepository)(nil).CreateOrder), ctx, userID, lines)
+}</span>
+
+// GetMyOrders mocks base method.
+func (m *MockIOrderRepository) GetMyOrders(ctx context.Context, req *serializers.ListOrderReq) ([]*models.Order, *paging.Pagination, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetMyOrders", ctx, req)
+        ret0, _ := ret[0].([]*models.Order)
+        ret1, _ := ret[1].(*paging.Pagination)
+        ret2, _ := ret[2].(error)
+        return ret0, ret1, ret2
+}</span>
+
+// GetMyOrders indicates an expected call of GetMyOrders.
+func (mr *MockIOrderRepositoryMockRecorder) GetMyOrders(ctx, req interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMyOrders", reflect.TypeOf((*MockIOrderRepository)(nil).GetMyOrders), ctx, req)
+}</span>
+
+// GetOrderByID mocks base method.
+func (m *MockIOrderRepository) GetOrderByID(ctx context.Context, id string, preload bool) (*models.Order, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetOrderByID", ctx, id, preload)
+        ret0, _ := ret[0].(*models.Order)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetOrderByID indicates an expected call of GetOrderByID.
+func (mr *MockIOrderRepositoryMockRecorder) GetOrderByID(ctx, id, preload interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetOrderByID", reflect.TypeOf((*MockIOrderRepository)(nil).GetOrderByID), ctx, id, preload)
+}</span>
+
+// UpdateOrder mocks base method.
+func (m *MockIOrderRepository) UpdateOrder(ctx context.Context, order *models.Order) error <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "UpdateOrder", ctx, order)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// UpdateOrder indicates an expected call of UpdateOrder.
+func (mr *MockIOrderRepositoryMockRecorder) UpdateOrder(ctx, order interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateOrder", reflect.TypeOf((*MockIOrderRepository)(nil).UpdateOrder), ctx, order)
+}</span>
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: ./app/repositories/product.go
+
+// Package mocks is a generated GoMock package.
+package mocks
+
+import (
+        context "context"
+        models "goshop/app/models"
+        serializers "goshop/app/serializers"
+        paging "goshop/pkg/paging"
+        reflect "reflect"
+
+        gomock "github.com/golang/mock/gomock"
+)
+
+// MockIProductRepository is a mock of IProductRepository interface.
+type MockIProductRepository struct {
+        ctrl     *gomock.Controller
+        recorder *MockIProductRepositoryMockRecorder
+}
+
+// MockIProductRepositoryMockRecorder is the mock recorder for MockIProductRepository.
+type MockIProductRepositoryMockRecorder struct {
+        mock *MockIProductRepository
+}
+
+// NewMockIProductRepository creates a new mock instance.
+func NewMockIProductRepository(ctrl *gomock.Controller) *MockIProductRepository <span class="cov8" title="1">{
+        mock := &amp;MockIProductRepository{ctrl: ctrl}
+        mock.recorder = &amp;MockIProductRepositoryMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockIProductRepository) EXPECT() *MockIProductRepositoryMockRecorder <span class="cov8" title="1">{
+        return m.recorder
+}</span>
+
+// Create mocks base method.
+func (m *MockIProductRepository) Create(ctx context.Context, product *models.Product) error <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Create", ctx, product)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Create indicates an expected call of Create.
+func (mr *MockIProductRepositoryMockRecorder) Create(ctx, product interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockIProductRepository)(nil).Create), ctx, product)
+}</span>
+
+// GetProductByID mocks base method.
+func (m *MockIProductRepository) GetProductByID(ctx context.Context, id string) (*models.Product, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetProductByID", ctx, id)
+        ret0, _ := ret[0].(*models.Product)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetProductByID indicates an expected call of GetProductByID.
+func (mr *MockIProductRepositoryMockRecorder) GetProductByID(ctx, id interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetProductByID", reflect.TypeOf((*MockIProductRepository)(nil).GetProductByID), ctx, id)
+}</span>
+
+// ListProducts mocks base method.
+func (m *MockIProductRepository) ListProducts(ctx context.Context, req *serializers.ListProductReq) ([]*models.Product, *paging.Pagination, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "ListProducts", ctx, req)
+        ret0, _ := ret[0].([]*models.Product)
+        ret1, _ := ret[1].(*paging.Pagination)
+        ret2, _ := ret[2].(error)
+        return ret0, ret1, ret2
+}</span>
+
+// ListProducts indicates an expected call of ListProducts.
+func (mr *MockIProductRepositoryMockRecorder) ListProducts(ctx, req interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListProducts", reflect.TypeOf((*MockIProductRepository)(nil).ListProducts), ctx, req)
+}</span>
+
+// Update mocks base method.
+func (m *MockIProductRepository) Update(ctx context.Context, product *models.Product) error <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Update", ctx, product)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Update indicates an expected call of Update.
+func (mr *MockIProductRepositoryMockRecorder) Update(ctx, product interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockIProductRepository)(nil).Update), ctx, product)
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: ./app/repositories/user.go
+
+// Package mocks is a generated GoMock package.
+package mocks
+
+import (
+        context "context"
+        models "goshop/app/models"
+        reflect "reflect"
+
+        gomock "github.com/golang/mock/gomock"
+)
+
+// MockIUserRepository is a mock of IUserRepository interface.
+type MockIUserRepository struct {
+        ctrl     *gomock.Controller
+        recorder *MockIUserRepositoryMockRecorder
+}
+
+// MockIUserRepositoryMockRecorder is the mock recorder for MockIUserRepository.
+type MockIUserRepositoryMockRecorder struct {
+        mock *MockIUserRepository
+}
+
+// NewMockIUserRepository creates a new mock instance.
+func NewMockIUserRepository(ctrl *gomock.Controller) *MockIUserRepository <span class="cov8" title="1">{
+        mock := &amp;MockIUserRepository{ctrl: ctrl}
+        mock.recorder = &amp;MockIUserRepositoryMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockIUserRepository) EXPECT() *MockIUserRepositoryMockRecorder <span class="cov8" title="1">{
+        return m.recorder
+}</span>
+
+// Create mocks base method.
+func (m *MockIUserRepository) Create(ctx context.Context, user *models.User) error <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Create", ctx, user)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Create indicates an expected call of Create.
+func (mr *MockIUserRepositoryMockRecorder) Create(ctx, user interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockIUserRepository)(nil).Create), ctx, user)
+}</span>
+
+// GetUserByEmail mocks base method.
+func (m *MockIUserRepository) GetUserByEmail(ctx context.Context, email string) (*models.User, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetUserByEmail", ctx, email)
+        ret0, _ := ret[0].(*models.User)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetUserByEmail indicates an expected call of GetUserByEmail.
+func (mr *MockIUserRepositoryMockRecorder) GetUserByEmail(ctx, email interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserByEmail", reflect.TypeOf((*MockIUserRepository)(nil).GetUserByEmail), ctx, email)
+}</span>
+
+// GetUserByID mocks base method.
+func (m *MockIUserRepository) GetUserByID(ctx context.Context, id string) (*models.User, error) <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetUserByID", ctx, id)
+        ret0, _ := ret[0].(*models.User)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetUserByID indicates an expected call of GetUserByID.
+func (mr *MockIUserRepositoryMockRecorder) GetUserByID(ctx, id interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserByID", reflect.TypeOf((*MockIUserRepository)(nil).GetUserByID), ctx, id)
+}</span>
+
+// Update mocks base method.
+func (m *MockIUserRepository) Update(ctx context.Context, user *models.User) error <span class="cov8" title="1">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Update", ctx, user)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Update indicates an expected call of Update.
+func (mr *MockIUserRepositoryMockRecorder) Update(ctx, user interface{}) *gomock.Call <span class="cov8" title="1">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockIUserRepository)(nil).Update), ctx, user)
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package jtoken
+
+import (
+        "strings"
+        "time"
+
+        "github.com/golang-jwt/jwt"
+        "github.com/quangdangfit/gocommon/logger"
+
+        "goshop/config"
+        "goshop/pkg/utils"
+)
+
+const (
+        AccessTokenExpiredTime  = 5 * 60 * 60 // 5 hours
+        RefreshTokenExpiredTime = 30 * 24 * 3600
+        AccessTokenType         = "x-access"  // 5 minutes
+        RefreshTokenType        = "x-refresh" // 30 days
+)
+
+func GenerateAccessToken(payload map[string]interface{}) string <span class="cov8" title="1">{
+        cfg := config.GetConfig()
+        payload["type"] = AccessTokenType
+        tokenContent := jwt.MapClaims{
+                "payload": payload,
+                "exp":     time.Now().Add(time.Second * AccessTokenExpiredTime).Unix(),
+        }
+        jwtToken := jwt.NewWithClaims(jwt.GetSigningMethod("HS256"), tokenContent)
+        token, err := jwtToken.SignedString([]byte(cfg.AuthSecret))
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Error("Failed to generate access token: ", err)
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">return token</span>
+}
+
+func GenerateRefreshToken(payload map[string]interface{}) string <span class="cov8" title="1">{
+        cfg := config.GetConfig()
+        payload["type"] = RefreshTokenType
+        tokenContent := jwt.MapClaims{
+                "payload": payload,
+                "exp":     time.Now().Add(time.Second * RefreshTokenExpiredTime).Unix(),
+        }
+        jwtToken := jwt.NewWithClaims(jwt.GetSigningMethod("HS256"), tokenContent)
+        token, err := jwtToken.SignedString([]byte(cfg.AuthSecret))
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Error("Failed to generate refresh token: ", err)
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">return token</span>
+}
+
+func ValidateToken(jwtToken string) (map[string]interface{}, error) <span class="cov8" title="1">{
+        cfg := config.GetConfig()
+        cleanJWT := strings.Replace(jwtToken, "Bearer ", "", -1)
+        tokenData := jwt.MapClaims{}
+        token, err := jwt.ParseWithClaims(cleanJWT, tokenData, func(token *jwt.Token) (interface{}, error) </span><span class="cov8" title="1">{
+                return []byte(cfg.AuthSecret), nil
+        }</span>)
+
+        <span class="cov8" title="1">if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">if !token.Valid </span><span class="cov0" title="0">{
+                return nil, jwt.ErrInvalidKey
+        }</span>
+
+        <span class="cov8" title="1">var data map[string]interface{}
+        utils.Copy(&amp;data, tokenData["payload"])
+
+        return data, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package paging
+
+import (
+        "math"
+)
+
+const (
+        DefaultPageSize int64 = 20
+)
+
+// Pagination struct
+type Pagination struct {
+        CurrentPage int64 `json:"current_page"`
+        Total       int64 `json:"total"`
+        TotalPage   int64 `json:"total_page"`
+        Limit       int64 `json:"limit"`
+        Skip        int64 `json:"skip"`
+}
+
+// New paging object
+func New(page int64, pageSize int64, total int64) *Pagination <span class="cov8" title="1">{
+        var pageInfo Pagination
+        limit := DefaultPageSize
+        if pageSize &gt; 0 &amp;&amp; pageSize &lt;= limit </span><span class="cov8" title="1">{
+                pageInfo.Limit = pageSize
+        }</span> else<span class="cov8" title="1"> {
+                pageInfo.Limit = limit
+        }</span>
+
+        <span class="cov8" title="1">totalPage := int64(math.Ceil(float64(total) / float64(pageInfo.Limit)))
+        pageInfo.Total = total
+        pageInfo.TotalPage = totalPage
+        if page &lt; 1 || totalPage == 0 </span><span class="cov8" title="1">{
+                page = 1
+        }</span>
+
+        <span class="cov8" title="1">pageInfo.CurrentPage = page
+        pageInfo.Skip = (page - 1) * pageInfo.Limit
+        return &amp;pageInfo</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package response
+
+import (
+        "github.com/gin-gonic/gin"
+
+        "goshop/config"
+)
+
+func Error(c *gin.Context, status int, err error, message string) <span class="cov8" title="1">{
+        cfg := config.GetConfig()
+        errorRes := map[string]interface{}{
+                "message": message,
+        }
+
+        if cfg.Environment != config.ProductionEnv </span><span class="cov8" title="1">{
+                errorRes["debug"] = err.Error()
+        }</span>
+
+        <span class="cov8" title="1">c.JSON(status, Response{Error: errorRes})</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package response
+
+import (
+        "github.com/gin-gonic/gin"
+)
+
+// Response schema
+type Response struct {
+        Result interface{} `json:"result"`
+        Error  interface{} `json:"error"`
+}
+
+func JSON(c *gin.Context, status int, data interface{}) <span class="cov8" title="1">{
+        c.JSON(status, Response{
+                Result: data,
+        })
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package utils
+
+import (
+        "encoding/json"
+)
+
+func Copy(dest interface{}, src interface{}) <span class="cov8" title="1">{
+        data, _ := json.Marshal(src)
+        _ = json.Unmarshal(data, dest)
+}</span>
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package utils
+
+import (
+        "fmt"
+        "math/rand"
+        "strings"
+        "time"
+)
+
+const (
+        Charset    = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+        RandLength = 5
+)
+
+var seededRand *rand.Rand = rand.New(rand.NewSource(time.Now().UnixNano()))
+
+func GenerateCode(prefix string) string <span class="cov8" title="1">{
+        t := time.Now()
+        y := ""
+        if t.Year()%100 &lt; 10 </span><span class="cov0" title="0">{
+                y = fmt.Sprintf("0%d", t.Year()%100)
+        }</span> else<span class="cov8" title="1"> {
+                y = fmt.Sprintf("%d", t.Year()%100)
+        }</span>
+        <span class="cov8" title="1">m := ""
+        if t.Month() &lt; 10 </span><span class="cov8" title="1">{
+                m = fmt.Sprintf("0%d", t.Month())
+        }</span> else<span class="cov0" title="0"> {
+                m = fmt.Sprintf("%d", t.Month())
+        }</span>
+        <span class="cov8" title="1">d := ""
+        if t.Day() &lt; 10 </span><span class="cov0" title="0">{
+                d = fmt.Sprintf("0%d", t.Day())
+        }</span> else<span class="cov8" title="1"> {
+                d = fmt.Sprintf("%d", t.Day())
+        }</span>
+        <span class="cov8" title="1">code := fmt.Sprintf("%s%s%s%s%s", prefix, y, m, d, genStringWithLength(RandLength))
+        return strings.ToUpper(code)</span>
+}
+
+func stringWithCharset(length int) string <span class="cov8" title="1">{
+        b := make([]byte, length)
+        for i := range b </span><span class="cov8" title="1">{
+                b[i] = Charset[seededRand.Intn(len(Charset))]
+        }</span>
+        <span class="cov8" title="1">return string(b)</span>
+}
+
+func genStringWithLength(length int) string <span class="cov8" title="1">{
+        return stringWithCharset(length)
+}</span>
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package utils
+
+import (
+        "log"
+
+        "golang.org/x/crypto/bcrypt"
+)
+
+func HashAndSalt(pass []byte) string <span class="cov8" title="1">{
+        hashed, err := bcrypt.GenerateFromPassword(pass, bcrypt.MinCost)
+        if err != nil </span><span class="cov8" title="1">{
+                log.Printf("Failed to generate password: %v", err)
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">return string(hashed)</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
